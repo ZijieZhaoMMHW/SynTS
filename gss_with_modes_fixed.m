@@ -23,7 +23,7 @@ function [sst_syn_total, sst_syn_res, seas_mean_obs, sigma_d_obs,trends_here] = 
 %   diagnostics   : Diagnostic information structure
 
     % ============ Configuration ============
-    P_ANNUAL   = 365.2425;
+    P_ANNUAL   = 365;
     H_MEAN     = 3;
     H_LOGVAR   = 3;
     DAYS_PER_YR = 365;
