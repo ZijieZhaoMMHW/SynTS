@@ -1,7 +1,7 @@
 function [sst_syn,seas_mean,syn_var,sigma_d] = gss_old(sst_raw,tnum,SEED,YEARS_SYN)
 
 % ---------------------- Config ----------------------
-P_ANNUAL = 365.2425;
+P_ANNUAL = 365;
 H_MEAN = 3;      % # of harmonics for seasonal mean
 H_LOGVAR = 3;    % # of harmonics for log-variance
 %YEARS_SYN = 5000;
