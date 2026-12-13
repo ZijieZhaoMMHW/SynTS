@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynTS · Synthetic SST generator</title>
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="records.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg viewBox="0 0 42 40" width="42" height="40" fill="none" stroke-width="4.3" stroke-linecap="round"><path stroke="#19b6ad" d="M4 13Q12 3 21 10T38 7"/><path stroke="#008b88" d="M4 22Q12 12 21 19T38 16"/><path stroke="#124962" d="M4 31Q12 21 21 28T38 25"/></svg>SynTS<small class="edition" data-t="edition"></small></div>
+<nav><button id="method"><i data-i="book"></i><span data-t="method"></span></button><a href="https://github.com/ZijieZhaoMMHW/SynTS" rel="noopener noreferrer" target="_blank"><i data-i="github"></i>GitHub</a><button id="lang"><i data-i="globe"></i><span>中文</span></button></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div><h1 data-t="title"></h1><p data-t="subtitle"></p></div></div>
+<div class="layout">
+<form class="box" id="form">
+<section>
+<div class="row"><h2><i data-i="file"></i><span data-t="obs"></span></h2><button type="button" id="reset" class="link" data-t="reset"></button></div>
+<button type="button" class="drop" id="drop"><i data-i="upload"></i><b data-t="browse"></b><small data-t="hint"></small></button>
+<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden id="file">
+<div class="fileinfo"><i data-i="check"></i><div><strong id="filename"></strong><small id="fileinfo"></small></div><a href="./example.csv" download="SynTS_example.csv" id="template"><i data-i="download"></i></a></div>
+<div class="error" id="uploaderror" hidden></div>
+</section>
+<section>
+<h2><i data-i="pin"></i><span data-t="coords"></span></h2>
+<div class="pair">
+<label><span data-t="lat"></span><div class="field"><input id="lat" placeholder="−90 to 90" type="number" min="-90" max="90" step="any" required value="-8.75"><em>°</em></div></label>
+<label><span data-t="lon"></span><div class="field"><input id="lon" placeholder="−180 to 360" type="number" min="-180" max="360" step="any" required value="106.25"><em>°</em></div></label>
+</div>
+<small data-t="coordhint"></small>
+<div class="warn" id="far" hidden></div>
+</section>
+<section>
+<h2><i data-i="settings"></i><span data-t="sim"></span></h2>
+<div class="pair">
+<label><span data-t="years"></span><div class="field"><input id="years" type="number" min="1" max="5000" value="5000" required></div></label>
+<label><span data-t="seed"></span><div class="field"><input id="seed" type="number" min="0" max="4294967295" value="10" required><button type="button" id="random"><i data-i="dice"></i></button></div></label>
+</div>
+<small data-t="yearhint"></small>
+<div class="error" id="error" hidden></div>
+<button class="primary" type="submit" id="generate"><i data-i="wave"></i><span data-t="generate"></span></button>
+<div id="message" role="status"></div>
+</section>
+</form>
+<div class="right">
+<div class="box mapbox">
+<div class="row top"><h2 data-t="map"></h2><span class="caption"><span class="dot"></span><span id="gridcount"></span></span></div>
+<div id="maparea">
+<canvas id="map"></canvas>
+<div class="controls"><button id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button id="home" aria-label="Reset map"><i data-i="locate"></i></button></div>
+</div>
+<div class="mapdata"><div><small data-t="grid"></small><b id="gridid"></b></div><div><small data-t="center"></small><b id="xy"></b></div><div><small data-t="distance"></small><b id="km"></b></div></div>
+</div>
+<div class="box chartbox">
+<div class="row top"><h2 data-t="chart"></h2><div class="toggles"><button id="daily" class="active" data-t="daily"></button><button id="season" data-t="season"></button></div></div>
+<div class="row legend"><div><span><u></u><span id="obsname"></span></span><span id="synlabel" hidden><u></u><span data-t="synthetic"></span></span></div>
+<div id="paging"><button id="prev" aria-label="Previous years"><i data-i="left"></i></button><button id="range" type="button"></button><button id="next" aria-label="Next years"><i data-i="right"></i></button></div></div>
+<div id="chartarea"><canvas id="chart"></canvas><div id="tip" hidden></div></div>
+<div id="downloads" hidden><strong id="total"></strong><a id="csv" href="#" download="SynTS.csv"><i data-i="download"></i>CSV</a><a id="mat" href="#" download="SynTS.mat"><i data-i="download"></i>MAT</a></div>
+</div>
+</div>
+</div>
+<footer><span><i data-i="lock"></i><span data-t="privacy"></span></span><a href="./example.csv" download="SynTS_example.csv"><i data-i="download"></i><span data-t="example"></span></a></footer>
+</main>
+<dialog id="info"><div class="row"><h2 data-t="method"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><article id="details"></article></dialog>
+<dialog id="jump"><form id="jumpform">
+<label><span data-t="jump"></span><div class="field"><input type="number" id="target" min="1" step="1" required></div></label>
+<div class="row"><button type="button" id="cancel" data-t="cancel"></button><button type="submit" data-t="view" class="primary"></button></div>
+</form></dialog>
+</body>
+</html>

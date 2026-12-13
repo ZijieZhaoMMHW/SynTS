@@ -1,0 +1,6 @@
+SynTS browser edition
+Original MATLAB project https://github.com/ZijieZhaoMMHW/SynTS
+The code license is in LICENSE.
+The example SST, grid and 20-PC mode files are from the 1982–2022 SynTS experiment.
+Made with Natural Earth. Public domain land polygons, 1:110m.
+https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
